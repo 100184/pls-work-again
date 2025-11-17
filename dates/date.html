@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Ideas</title>
+    <link rel="stylesheet" href="../dates/date.css">
+
+</head>
+<body>
+<!-- Header -->
+<header class="mini-header">
+    <button onclick="location.href='../index.html'">🏠 Home</button>
+</header>
+
+<main>
+    <h1>Date Ideas 💖</h1>
+
+    <!-- Filters -->
+    <div class="filters">
+        <label>
+            Filter:
+            <select id="statusFilter">
+                <option value="all">Alles</option>
+                <option value="notdone">Nog te doen</option>
+                <option value="done">Gedaan</option>
+            </select>
+        </label>
+    </div>
+
+    <!-- Grid voor date cards -->
+    <div class="date-grid" id="dateGrid"></div>
+
+    <button id="addDateBtn">Add Date Idea</button>
+
+    <!-- Add Date Modal -->
+    <div id="addDateModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeAddModal">&times;</span>
+            <h2>Nieuwe Date Idea</h2>
+            <input type="text" id="dateTitle" placeholder="Titel">
+            <textarea id="dateDesc" placeholder="Beschrijving"></textarea>
+            <input type="url" id="dateLink" placeholder="Link (optioneel)">
+            <input type="file" id="dateThumb" accept="image/*" multiple>
+            <button id="saveDateBtn">Opslaan</button>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+            <div id="modalImages" class="modal-images-scroll"></div>
+            <div id="extraImagesContainer" class="modal-extra-images"></div>
+            <div id="modalLinkContainer" class="modal-link hidden">
+                <a id="modalLink" href="" target="_blank">Bekijk link</a>
+            </div>
+            <label class="done-label">
+                <input type="checkbox" id="doneCheckbox"> Gedaan
+            </label>
+            <div class="extra-image-container">
+                <label for="extraImageInput" class="extra-image-label">+ Voeg foto toe</label>
+                <input type="file" id="extraImageInput" multiple accept="image/*">
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="../scripts/date.js"></script>
+</body>
+</html>

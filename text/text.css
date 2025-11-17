@@ -1,0 +1,70 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffc0cb;
+    background-image: url('../images/hearts.png');
+    background-repeat: repeat;
+    margin: 0;
+    padding: 0;
+}
+
+.mini-header {
+    background-color: #ffb6c1;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.mini-header button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mini-header button:hover {
+    background-color: #ff1493;
+}
+
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #800020;
+    font-family: 'Georgia', serif;
+    margin-bottom: 30px;
+}
+
+.person-container {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.person-container h2 {
+    margin-bottom: 10px;
+    color: #800020;
+}
+
+textarea {
+    width: 80%;
+    max-width: 500px;
+    border-radius: 15px;
+    padding: 15px;
+    border: 2px solid #ff69b4;
+    font-size: 1em;
+    resize: vertical;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #ff1493;
+    box-shadow: 0 2px 12px rgba(255, 105, 180, 0.5);
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Museum 💌</title>
+    <link rel="stylesheet" href="../makingmemories/memory.css">
+</head>
+<body>
+<header class="mini-header">
+    <button onclick="location.href='../index.html'">🏠 Home</button>
+</header>
+
+<main>
+    <h1>Memory Museum 💌</h1>
+
+    <div class="filters">
+        <label>Filter op datum: <input type="date" id="dateFilter"></label>
+        <label>Filter op type:
+            <select id="typeFilter">
+                <option value="">Alle</option>
+                <option value="image">Foto</option>
+                <option value="video">Video</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <button id="addMemoryBtn">Add Memory</button>
+
+    <!-- Modal voor nieuwe memory -->
+    <div id="addMemoryModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeAddMemory">&times;</span>
+            <h2>Nieuwe Memory</h2>
+            <input type="text" id="memoryTitle" placeholder="Titel">
+            <textarea id="memoryDesc" placeholder="Beschrijving"></textarea>
+            <input type="date" id="memoryDate">
+            <input type="file" id="memoryFile" accept="image/*,video/*" multiple>
+            <button id="saveMemoryBtn">Opslaan</button>
+        </div>
+    </div>
+
+
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" id="closeDetailModal">&times;</span>
+            <h2 id="detailTitle"></h2>
+            <p id="detailDesc"></p>
+            <p id="detailDate"></p>
+
+            <div id="detailMedia" class="modal-images-scroll"></div>
+
+            <label for="extraMediaInput" class="extra-image-label">+ Voeg media toe</label>
+            <input type="file" id="extraMediaInput" accept="image/*,video/*" multiple>
+        </div>
+    </div>
+</main>
+
+
+<!-- Alleen DEZE ! -->
+<script type="module" src="../scripts/memory.js"></script>
+
+</body>
+</html>

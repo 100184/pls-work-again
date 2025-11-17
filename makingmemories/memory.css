@@ -1,0 +1,270 @@
+/* =====================
+   Algemene body en header
+===================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffc0cb;
+    background-image: url('../images/hearts.png');
+    background-repeat: repeat;
+    margin: 0;
+    padding: 0;
+}
+
+.mini-header {
+    background-color: #ffb6c1;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.mini-header button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mini-header button:hover {
+    background-color: #ff1493;
+}
+
+/* =====================
+   Main content
+===================== */
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #800020;
+    font-family: 'Georgia', serif;
+    margin-bottom: 20px;
+}
+
+/* =====================
+   Filters
+===================== */
+.filters {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filters select,
+.filters input[type="date"] {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+/* =====================
+   Memory Grid & Cards
+===================== */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.memory-card {
+    background-color: #fff0f5;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.memory-card img,
+.memory-card video {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* =====================
+   Buttons
+===================== */
+#addMemoryBtn,
+.modal-content button,
+.extra-image-label {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 10px 20px;
+}
+
+#addMemoryBtn {
+    margin-top: 20px;
+    font-size: 1em;
+}
+
+#addMemoryBtn:hover,
+.modal-content button:hover,
+.extra-image-label:hover {
+    background-color: #ff1493;
+}
+
+/* =====================
+   Modals
+===================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.modal.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="date"],
+.modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+.modal-content textarea {
+    resize: vertical;
+}
+
+/* =====================
+   Detail Modal Media
+===================== */
+.modal-images-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.modal-images-scroll img,
+.modal-images-scroll video {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.modal-images-scroll img:hover,
+.modal-images-scroll video:hover {
+    transform: scale(1.05);
+}
+
+/* Detail Media Container voor Delete knop */
+.detail-media-container {
+    position: relative;
+    display: inline-block;
+    margin: 5px;
+}
+
+.detail-media-container img,
+.detail-media-container video {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.detail-media-container .delete-media-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: rgba(255,0,0,0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.detail-media-container .delete-media-btn:hover {
+    transform: scale(1.2);
+    background-color: rgba(255,0,0,1);
+}
+
+/* Extra media label */
+.extra-image-label {
+    display: inline-block;
+    cursor: pointer;
+}
+
+/* =====================
+   Responsive
+===================== */
+@media (max-width: 900px) {
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+}
